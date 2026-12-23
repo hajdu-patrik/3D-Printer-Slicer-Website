@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
+import logo from '../../public/logo.png';
 
 type PageEntryLoaderProps = {
   children: ReactNode;
@@ -23,7 +24,8 @@ export default function PageEntryLoader({ children }: Readonly<PageEntryLoaderPr
       hasSeenLoader = false;
     }
 
-    if (hasSeenLoader) {
+    // The welcome screen is only an entry animation, so visitors who asked for less motion skip it.
+    if (hasSeenLoader || globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
 
@@ -49,25 +51,24 @@ export default function PageEntryLoader({ children }: Readonly<PageEntryLoaderPr
       {children}
       {isLoading && (
         <div
-          aria-live="polite"
-          aria-label="Loading page"
+          role="status"
           className={`fixed inset-0 z-9999 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_top,#ffe8d2_0%,#fff8f1_46%)] transition-opacity duration-500 ${
             isFadingOut ? 'opacity-0' : 'opacity-100'
           }`}
         >
           <Image
-            src="/logo.png"
+            src={logo}
             alt="3D Printer Slicer API icon"
             width={250}
             height={250}
             sizes="250px"
             quality={90}
-            priority
+            loading="eager"
             fetchPriority="high"
             draggable={false}
             className="rounded-full border-2 border-brand-ink bg-white p-1 shadow-soft"
           />
-          <p className="mt-4 text-2xl font-black tracking-tight text-brand-ink sm:text-3xl">
+          <p className="mt-4 px-4 text-center text-2xl text-balance font-black tracking-tight text-brand-ink sm:text-3xl">
             Welcome to 3D Printer Slicer API
           </p>
           <div className="mt-8 h-2 w-64 overflow-hidden rounded-full border border-brand-ink/30 bg-white/70">

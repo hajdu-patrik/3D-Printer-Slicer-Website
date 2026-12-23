@@ -43,19 +43,10 @@ img {
   -webkit-touch-callout: none;
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: showcase-marquee 60s linear infinite;
-}
-
-.marquee-row {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 1.25rem;
-  padding-right: 1.25rem;
+/* The feature cards move by themselves; they can also be swiped, or scrolled with the arrow keys. */
+.feature-marquee {
+  overflow: auto hidden;
+  scrollbar-width: none;
 }
 
 .feature-marquee-track {
@@ -73,18 +64,10 @@ img {
   padding-right: 1.25rem;
 }
 
-.feature-marquee-track:hover {
+.feature-marquee-track:hover,
+.feature-marquee:active .feature-marquee-track,
+.feature-marquee:focus-visible .feature-marquee-track {
   animation-play-state: paused;
-}
-
-@keyframes showcase-marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 @keyframes feature-marquee {
@@ -120,5 +103,18 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Without the movement the cards become a plain scrollable row, shown once. */
+  .feature-marquee {
+    scrollbar-width: thin;
+  }
+
+  .feature-marquee-track {
+    animation: none;
+  }
+
+  .feature-marquee-row > [aria-hidden='true'] {
+    display: none;
   }
 }

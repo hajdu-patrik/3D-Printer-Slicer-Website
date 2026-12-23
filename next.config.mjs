@@ -4,6 +4,11 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   allowedDevOrigins: ['192.168.56.1'],
+  // Keep `next dev` from writing an AGENTS.md into the repo; since 16.5 this takes both switches.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     // Adds a bucket close to the 18-20px header/CTA icons so they are not forced up to the

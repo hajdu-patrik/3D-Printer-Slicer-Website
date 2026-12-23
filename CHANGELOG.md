@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.0.4] - 2026-12-23
+
+### Added
+
+- 1200x630 share image (`app/opengraph-image.png`) in place of the 256px logo, and a home screen icon for iOS.
+- `llms.txt` with a plain-text summary of the API for AI search engines.
+
+### Changed
+
+- The feature cards can be swiped or scrolled with the arrow keys, and stop moving while they are focused.
+- The site images are served from hashed URLs, so browsers can cache them permanently.
+- Updated Next.js to 16.5.3 and TypeScript to 7.1.2.
+
+### Fixed
+
+- Phones: headings use the full width, the site name no longer breaks into four lines, the OrcaSlicer logo is no longer cut off, and the welcome text keeps a margin.
+- The 404 and `global-error` pages have their own titles, and the 404 page no longer sends contradicting `robots` tags or the home page's canonical URL.
+- With reduced motion enabled, the welcome screen is skipped and every feature card can be reached.
+- `favicon.ico` is a real multi-size icon file instead of a renamed PNG.
+
 ## [1.0.3] - 2026-11-09
 
 ### Removed

@@ -36,31 +36,24 @@ export const metadata: Metadata = {
     canonical: '/'
   },
   icons: {
-    icon: [{ url: '/favicon.ico', type: 'image/png' }],
-    shortcut: '/favicon.ico'
+    icon: [{ url: '/favicon.ico', type: 'image/x-icon', sizes: '16x16 32x32 48x48' }],
+    apple: '/apple-touch-icon.png'
   },
+  // The share image is app/opengraph-image.png; Next.js adds its tags, also for Twitter/X.
   openGraph: {
     type: 'website',
     url: '/',
+    locale: 'en_US',
     siteName: '3D Printer Slicer API',
     title: '3D Printer Slicer API | Automated FDM & SLA Slicing',
     description:
-      'Automate 3D model preparation, orientation, slicing, and pricing in one scalable API for modern 3D printing workflows.',
-    images: [
-      {
-        url: '/_next/image?url=%2Flogo.png&w=256&q=90',
-        width: 256,
-        height: 256,
-        alt: '3D Printer Slicer API icon'
-      }
-    ]
+      'Automate 3D model preparation, orientation, slicing, and pricing in one scalable API for modern 3D printing workflows.'
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: '3D Printer Slicer API | Automated FDM & SLA Slicing',
     description:
-      'Production-ready backend for 3D model preparation, slicing automation, and dynamic print pricing.',
-    images: ['/_next/image?url=%2Flogo.png&w=256&q=90']
+      'Production-ready backend for 3D model preparation, slicing automation, and dynamic print pricing.'
   },
   robots: {
     index: true,

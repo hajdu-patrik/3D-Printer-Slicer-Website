@@ -3,16 +3,15 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ForwardedRef, ReactNod
 import Link, { type LinkProps } from 'next/link';
 
 /**
- * Every variant below is the exact class string that already existed inline at each call site
- * (Documentation / Prusa & Orca links / Try again / Retry / Go back now), only
- * with the bare `transition` utility narrowed to the properties that actually change on hover
- * (see the animations task: fewer watched properties, identical hover effect and timing).
+ * One variant per call site: Documentation in the header, Try again / Retry / Go back now,
+ * Documentation on the error pages, and the Prusa & Orca logo links. Transitions list only
+ * the properties that change on hover.
  */
 export type ButtonVariant = 'primary-home' | 'primary-gradient' | 'secondary-doc' | 'media';
 
 const variantClassName: Record<ButtonVariant, string> = {
   'primary-home':
-    'inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand-ink bg-white from-brand-coral to-[#ee9160] px-5 py-3 text-sm font-bold text-brand-ink transition-[transform,filter] duration-150 ease-in-out hover:-translate-y-0.5 hover:brightness-105',
+    'inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand-ink bg-white px-3.5 py-3 text-sm font-bold text-brand-ink transition-[transform,filter] duration-150 ease-in-out hover:-translate-y-0.5 hover:brightness-105 sm:px-5',
   'primary-gradient':
     'inline-flex items-center justify-center rounded-xl border-2 border-brand-ink bg-linear-to-b/srgb from-brand-coral to-[#ee9160] px-5 py-3 text-sm font-bold text-brand-ink transition-[transform,filter] duration-150 ease-in-out hover:-translate-y-0.5 hover:brightness-105',
   'secondary-doc':

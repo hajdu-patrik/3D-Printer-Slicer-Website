@@ -2,10 +2,10 @@
 
 ![3D Printer Slicer API logo](https://github.com/user-attachments/assets/61739b97-e3ab-4335-a127-5a1370111a5a)
 
-![Next.js](https://img.shields.io/badge/Frontend-Next.js_16.3.5-000000?style=flat&logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-19.3.0-61DAFB?style=flat&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-3178C6?style=flat&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/UI-TailwindCSS_4.3.3-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![Next.js](https://img.shields.io/badge/Frontend-Next.js_16.5.3-000000?style=flat&logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-7.1.2-3178C6?style=flat&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/UI-TailwindCSS_4.3.5-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 ![Routing](https://img.shields.io/badge/Routing-App_Router-111827?style=flat)
 ![Bundler](https://img.shields.io/badge/Bundler-Turbopack-FF6A00?style=flat)
 ![Status](https://img.shields.io/badge/Status-Production_UI-success?style=flat)

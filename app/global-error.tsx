@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Button from './components/ui/Button';
 import { documentationUrl } from './config/links';
+import githubIcon from '../public/GitHub.webp';
+import logo from '../public/logo.png';
 
 type GlobalErrorProps = {
   error: Error & { digest?: string };
@@ -12,20 +14,21 @@ type GlobalErrorProps = {
 export default function GlobalError({ error }: Readonly<GlobalErrorProps>) {
   return (
     <html lang="en">
+      <title>Unexpected error | 3D Printer Slicer API</title>
       <body className="min-h-screen bg-[radial-gradient(circle_at_top,#ffe8d2_0%,#fff8f1_46%)] text-brand-ink antialiased">
         <main className="min-h-screen pb-14">
           <header className="mx-auto flex w-[min(1240px,94vw)] items-center justify-between py-6">
-            <Link className="inline-flex items-center gap-3" href="/" aria-label="Home">
+            <Link className="inline-flex items-center gap-3" href="/" aria-label="3D Printer Slicer API home">
               {/* sizes is intentionally larger than the 44px shown size: this round logo has fine
                   text detail that visibly softens in AVIF/WebP below ~128px source width. */}
               <Image
-                src="/logo.png"
+                src={logo}
                 alt="3D Printer Slicer API icon"
                 width={44}
                 height={44}
                 sizes="128px"
                 quality={90}
-                priority
+                preload
                 fetchPriority="high"
                 className="rounded-full shadow-soft"
               />
@@ -52,7 +55,7 @@ export default function GlobalError({ error }: Readonly<GlobalErrorProps>) {
                 </Button>
                 <Button as="a" variant="secondary-doc" href={documentationUrl} target="_blank" rel="noreferrer">
                   <Image
-                    src="/GitHub.webp"
+                    src={githubIcon}
                     alt=""
                     aria-hidden
                     width={18}
