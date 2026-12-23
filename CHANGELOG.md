@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.0.5] - 2026-12-23
+
+### Fixed
+
+- The page names the PrusaSlicer version the API really runs (2.8.1), and no longer lists "latest" versions that go out of date.
+
 ## [1.0.4] - 2026-12-23
 
 ### Added

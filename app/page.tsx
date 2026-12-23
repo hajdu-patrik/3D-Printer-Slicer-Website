@@ -152,8 +152,8 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-neutral-700 sm:text-base sm:leading-6">
-              The API currently runs validated integrations with both engines below. Each engine is maintained one
-              release behind the latest stable version to preserve compatibility and deployment reliability.
+              The API currently runs validated integrations with both engines below. Each engine is pinned to
+              a tested version to preserve compatibility and deployment reliability.
             </p>
 
             <div className="mt-6 grid gap-5 lg:grid-cols-2">
@@ -172,14 +172,14 @@ export default function HomePage() {
                   />
                 </Button>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-xl font-extrabold text-brand-ink">We currently integrate with PrusaSlicer v2.9.3</h3>
+                  <h3 className="text-xl font-extrabold text-brand-ink">We currently integrate with PrusaSlicer v2.8.1</h3>
                   <span className="rounded-full border border-brand-ink bg-brand-peach/75 px-3 py-1 text-xs font-bold text-brand-ink">
-                    Latest: v2.9.4
+                    Pinned version
                   </span>
                 </div>
                 <p className="mt-3 text-sm leading-7 text-neutral-700 sm:text-base sm:leading-6">
-                  Currently one stable release behind the newest public version, ensuring controlled upgrades with low
-                  regression risk across active workloads.
+                  Pinned to a tested release, ensuring controlled upgrades with low regression risk
+                  across active workloads.
                 </p>
               </article>
 
@@ -200,12 +200,12 @@ export default function HomePage() {
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                   <h3 className="text-xl font-extrabold text-brand-ink">We currently integrate with OrcaSlicer v2.3.1</h3>
                   <span className="rounded-full border border-brand-ink bg-brand-peach/75 px-3 py-1 text-xs font-bold text-brand-ink">
-                    Latest: v2.3.2
+                    Pinned version
                   </span>
                 </div>
                 <p className="mt-3 text-sm leading-7 text-neutral-700 sm:text-base sm:leading-6">
-                  The current project integration targets the official v2.3.1 release and remains one version behind
-                  for predictable rollouts and consistent slicing behavior.
+                  The current project integration targets the official v2.3.1 release for predictable
+                  rollouts and consistent slicing behavior.
                 </p>
               </article>
             </div>
