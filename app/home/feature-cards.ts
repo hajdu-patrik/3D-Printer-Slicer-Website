@@ -7,7 +7,7 @@ export const featureCards: FeatureCard[] = [
   {
     title: '3D and CAD File Formats',
     description:
-      'Accepts direct 3D, CAD, and ZIP inputs including STL, OBJ, 3MF, STEP, IGS, and ZIP archives.'
+      'Accepts direct 3D, CAD, and ZIP inputs including STL, OBJ, 3MF, PLY, STEP, IGS, and ZIP archives.'
   },
   {
     title: 'Dual Engine Routing',
@@ -17,7 +17,7 @@ export const featureCards: FeatureCard[] = [
   {
     title: 'Auto Orientation',
     description:
-      'Applies Python-based orientation optimization before slicing to improve print stability, reduce height, and lower overall production time.'
+      'Applies Python-based orientation optimization before slicing to reduce overhangs that need support and to limit the print height.'
   },
   {
     title: 'Parametric Slice Invocation',

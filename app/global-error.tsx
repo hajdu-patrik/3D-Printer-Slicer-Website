@@ -4,7 +4,7 @@ import RestartButton from './components/restart-button';
 import StatusPage from './components/status-page';
 import { siteName } from './config/site';
 
-// The error itself is not shown: its message is meant for developers, and React logs it.
+// Like `error.tsx`, but for errors in the layout, so it brings its own document.
 export default function GlobalError() {
   return (
     <html lang="en">

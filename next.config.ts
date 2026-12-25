@@ -60,7 +60,8 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
+            // Its URL never changes, so a longer time would keep an old icon in browsers.
+            value: 'public, max-age=86400'
           }
         ]
       }

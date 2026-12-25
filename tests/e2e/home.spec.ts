@@ -28,7 +28,7 @@ test('links lead to the documentation, the slicers and the home page', async ({ 
   const external = {
     Documentation: 'https://github.com/hajdu-patrik/3D-Printer-Slicer-API/',
     'PrusaSlicer logo': 'https://www.prusa3d.com',
-    'OrcaSlicer logo': 'https://orcaslicer.org'
+    'OrcaSlicer logo': 'https://www.orcaslicer.com'
   };
 
   for (const [name, url] of Object.entries(external)) {
@@ -72,6 +72,15 @@ test.describe('welcome screen', () => {
     expect(problems).toEqual([]);
   });
 
+  test('leaves at the first key press, so the focus never hides behind it', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect(await page.getByText(welcome).isVisible()).toBe(true);
+
+    await page.keyboard.press('Tab');
+    await expect(page.getByText(welcome)).toBeHidden({ timeout: 300 });
+    await expect(page.getByRole('link', { name: '3D Printer Slicer API home' })).toBeFocused();
+  });
+
   test('leaves even when storage is blocked', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(window, 'localStorage', {
@@ -113,6 +122,34 @@ test.describe('feature cards', () => {
 
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => cards.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  });
+
+  test('stop for good where the visitor scrolls them', async ({ page }) => {
+    await openAsReturningVisitor(page);
+    const cards = page.getByRole('group', { name: 'Feature cards' });
+    const track = cards.locator('.feature-marquee-track');
+    const position = () => track.evaluate((element) => element.getBoundingClientRect().x);
+
+    // Close to the end of a round, where the movement and the scrolling add up to an empty row.
+    const roundWidth = await track.evaluate((element) => {
+      const [animation] = element.getAnimations();
+      animation.pause();
+      animation.currentTime = 76_000;
+      return (element as HTMLElement).offsetWidth / 2;
+    });
+    const before = await position();
+    await cards.evaluate((element) => element.scrollBy(100, 0));
+
+    await expect.poll(() => track.evaluate((element) => element.getAnimations().length)).toBe(0);
+    // The same cards stay in view: the two copies are one round apart.
+    const moved = (((before - 100 - (await position())) % roundWidth) + roundWidth) % roundWidth;
+    expect(Math.min(moved, roundWidth - moved)).toBeLessThan(2);
+
+    await cards.evaluate((element) => element.scrollTo(element.scrollWidth, 0));
+    const gap = await cards.evaluate(
+      (element) => element.getBoundingClientRect().right - element.querySelector('article:last-child')!.getBoundingClientRect().right
+    );
+    expect(gap).toBeLessThan(60);
   });
 
   test('become a plain row, shown once, with less motion', async ({ page }) => {

@@ -4,10 +4,10 @@
 
 ## Capabilities
 
-- File formats: accepts STL, OBJ, 3MF, STEP and IGS files, and ZIP archives.
-- Slicing engines: PrusaSlicer and OrcaSlicer, each with its own endpoint (`/prusa/slice` and `/orca/slice`).
+- File formats: accepts STL, OBJ, 3MF, PLY, STEP and IGS files, and ZIP archives with one of them inside.
+- Slicing engines: PrusaSlicer (FDM and SLA) and OrcaSlicer (FDM), each with its own endpoint (`/prusa/slice` and `/orca/slice`).
 - Slicing parameters: layer height, infill, material, scaling, target dimensions, rotation and profile overrides.
-- Auto orientation: a Python-based step before slicing that improves print stability and reduces height and production time.
+- Auto orientation: a Python-based step before slicing that reduces overhangs that need support and limits the print height.
 - Pricing: calculates cost from the slicer output, technology and material, using a persisted pricing map.
 - Pricing administration: create, update and delete FDM and SLA material prices through API-key-protected endpoints.
 - Queue and rate protection: a bounded FIFO queue for CPU-heavy jobs, and IP rate limiting.

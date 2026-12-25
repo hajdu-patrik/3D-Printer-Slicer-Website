@@ -51,7 +51,7 @@ test.describe('404 page', () => {
   });
 });
 
-test('an error in the page shows the error page, whose button starts again', async ({ page }) => {
+test('an error in the page shows the error page, whose button starts again', async ({ page, problems }) => {
   // Breaks the welcome screen's motion check, once.
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('broken')) {
@@ -65,6 +65,8 @@ test('an error in the page shows the error page, whose button starts again', asy
 
   await expect(page.getByRole('heading', { name: 'Something went wrong.' })).toBeVisible();
   await expect(page.getByText('secret internals')).toHaveCount(0);
+  // React logs the error for developers.
+  expect(problems.filter((problem) => problem.includes('secret internals'))).toHaveLength(1);
 
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Production-ready');
