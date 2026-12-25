@@ -10,7 +10,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
-- The page and `llms.txt` match version 3.5.0 of the API: PLY files are listed, auto orientation is described by what it really optimizes (overhangs and print height), and `llms.txt` says that OrcaSlicer is FDM only and that a ZIP holds one model.
+- The page and `llms.txt` match version 3.6.0 of the API: PLY files are listed, auto orientation is described by what it really optimizes (overhangs and print height), and `llms.txt` says that OrcaSlicer is FDM only, that a ZIP holds one model, and in which unit a file is read.
 
 ### Fixed
 
