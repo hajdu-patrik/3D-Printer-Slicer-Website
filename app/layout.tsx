@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from '@vercel/analytics/next';
 import { siteUrl } from './config/links';
+import { siteName, siteTitle } from './config/site';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -11,12 +12,12 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: '3D Printer Slicer API | Automated FDM & SLA Slicing',
-    template: '%s | 3D Printer Slicer API'
+    default: siteTitle,
+    template: `%s | ${siteName}`
   },
   description:
     'Modern 3D printing backend for FDM and SLA workflows with intelligent orientation, 3D model preparation, slicing automation, and dynamic pricing.',
-  applicationName: '3D Printer Slicer API',
+  applicationName: siteName,
   keywords: [
     '3D printing API',
     'FDM slicing',
@@ -44,14 +45,14 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
     locale: 'en_US',
-    siteName: '3D Printer Slicer API',
-    title: '3D Printer Slicer API | Automated FDM & SLA Slicing',
+    siteName,
+    title: siteTitle,
     description:
       'Automate 3D model preparation, orientation, slicing, and pricing in one scalable API for modern 3D printing workflows.'
   },
   twitter: {
     card: 'summary_large_image',
-    title: '3D Printer Slicer API | Automated FDM & SLA Slicing',
+    title: siteTitle,
     description:
       'Production-ready backend for 3D model preparation, slicing automation, and dynamic print pricing.'
   },

@@ -1,11 +1,9 @@
-import { forwardRef } from 'react';
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ForwardedRef, ReactNode } from 'react';
-import Link, { type LinkProps } from 'next/link';
+import type { ComponentPropsWithoutRef } from 'react';
 
 /**
- * One variant per call site: Documentation in the header, Try again / Retry / Go back now,
- * Documentation on the error pages, and the Prusa & Orca logo links. Transitions list only
- * the properties that change on hover.
+ * One variant per use: Documentation in the header, the main action of the status pages,
+ * Documentation on the status pages, and the slicer logo links. Transitions list only the
+ * properties that change on hover.
  */
 export type ButtonVariant = 'primary-home' | 'primary-gradient' | 'secondary-doc' | 'media';
 
@@ -19,48 +17,17 @@ const variantClassName: Record<ButtonVariant, string> = {
   media: 'group relative z-10 flex h-52 items-center justify-center overflow-hidden transition-transform hover:-translate-y-0.5 sm:h-56'
 };
 
-type CommonProps = {
-  variant: ButtonVariant;
-  className?: string;
-  children?: ReactNode;
-};
+type WithVariant<Props> = Omit<Props, 'className'> & { variant: ButtonVariant };
 
-type AsAnchor = CommonProps & { as?: 'a' } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className'>;
-type AsButton = CommonProps & { as: 'button' } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'>;
-type AsLink = CommonProps & { as: 'link' } & Omit<LinkProps, 'className'>;
+export function Button({ variant, ...rest }: Readonly<WithVariant<ComponentPropsWithoutRef<'button'>>>) {
+  return <button type="button" className={variantClassName[variant]} {...rest} />;
+}
 
-export type ButtonProps = AsAnchor | AsButton | AsLink;
+export function ButtonLink({ variant, ...rest }: Readonly<WithVariant<ComponentPropsWithoutRef<'a'>>>) {
+  return <a className={variantClassName[variant]} {...rest} />;
+}
 
-const Button = forwardRef<HTMLAnchorElement | HTMLButtonElement, ButtonProps>(function Button(props, ref) {
-  const { variant, className, children } = props;
-  const classes = className ? `${variantClassName[variant]} ${className}` : variantClassName[variant];
-
-  if (props.as === 'button') {
-    const { as: _as, variant: _variant, className: _className, children: _children, ...rest } = props;
-    return (
-      <button ref={ref as ForwardedRef<HTMLButtonElement>} type="button" className={classes} {...rest}>
-        {children}
-      </button>
-    );
-  }
-
-  if (props.as === 'link') {
-    const { as: _as, variant: _variant, className: _className, children: _children, ...rest } = props;
-    return (
-      <Link ref={ref as ForwardedRef<HTMLAnchorElement>} className={classes} {...rest}>
-        {children}
-      </Link>
-    );
-  }
-
-  const { as: _as, variant: _variant, className: _className, children: _children, ...rest } = props;
-  return (
-    <a ref={ref as ForwardedRef<HTMLAnchorElement>} className={classes} {...rest}>
-      {children}
-    </a>
-  );
-});
-
-Button.displayName = 'Button';
-
-export default Button;
+/** A link to another site: opens in a new tab and shares neither the opener nor the referrer. */
+export function ExternalButtonLink(props: Readonly<WithVariant<ComponentPropsWithoutRef<'a'>>>) {
+  return <ButtonLink target="_blank" rel="noreferrer" {...props} />;
+}

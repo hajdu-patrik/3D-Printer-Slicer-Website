@@ -1,0 +1,125 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, openAsReturningVisitor, test } from './fixtures';
+
+const welcome = 'Welcome to 3D Printer Slicer API';
+
+test('shows every section without browser errors', async ({ page, problems }) => {
+  await openAsReturningVisitor(page);
+
+  await expect(page).toHaveTitle('3D Printer Slicer API | Automated FDM & SLA Slicing');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'API features' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Supported slicing engines' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PrusaSlicer v2.8.1' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'OrcaSlicer v2.3.1' })).toBeVisible();
+
+  for (const image of await page.getByRole('img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+  }
+
+  await page.waitForLoadState('networkidle');
+  expect(problems).toEqual([]);
+});
+
+test('links lead to the documentation, the slicers and the home page', async ({ page }) => {
+  await openAsReturningVisitor(page);
+
+  const external = {
+    Documentation: 'https://github.com/hajdu-patrik/3D-Printer-Slicer-API/',
+    'PrusaSlicer logo': 'https://www.prusa3d.com',
+    'OrcaSlicer logo': 'https://orcaslicer.org'
+  };
+
+  for (const [name, url] of Object.entries(external)) {
+    const link = page.getByRole('link', { name });
+    await expect(link).toHaveAttribute('href', url);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noreferrer');
+  }
+
+  // The link opens the page again, which brings back the real title.
+  await page.evaluate(() => {
+    document.title = 'before the click';
+  });
+  await page.getByRole('link', { name: '3D Printer Slicer API home' }).click();
+  await expect(page).toHaveTitle(/^3D Printer Slicer API/);
+});
+
+test('fits the screen without sideways scrolling', async ({ page }) => {
+  await openAsReturningVisitor(page);
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('has no accessibility violations', async ({ page }) => {
+  await openAsReturningVisitor(page);
+
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations).toEqual([]);
+});
+
+test.describe('welcome screen', () => {
+  // `isVisible` looks once: a waiting assertion would also accept a screen that leaves by itself.
+  test('covers the first visit only, then leaves', async ({ page, problems }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect(await page.getByText(welcome).isVisible()).toBe(true);
+    await expect(page.getByText(welcome)).toBeHidden({ timeout: 6000 });
+
+    await page.reload({ waitUntil: 'networkidle' });
+    expect(await page.getByText(welcome).isVisible()).toBe(false);
+    expect(problems).toEqual([]);
+  });
+
+  test('leaves even when storage is blocked', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', {
+        get: () => {
+          throw new DOMException('blocked', 'SecurityError');
+        }
+      });
+    });
+    await page.goto('/');
+
+    await expect(page.getByText(welcome)).toBeVisible();
+    await expect(page.getByText(welcome)).toBeHidden({ timeout: 6000 });
+  });
+
+  test('is skipped when the visitor asked for less motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    expect(await page.getByText(welcome).isVisible()).toBe(false);
+  });
+});
+
+test.describe('feature cards', () => {
+  test('move, and stop while focused', async ({ page }) => {
+    await openAsReturningVisitor(page);
+    const cards = page.getByRole('group', { name: 'Feature cards' });
+    const track = cards.locator('.feature-marquee-track');
+    const position = () => track.evaluate((element) => element.getBoundingClientRect().x);
+
+    const start = await position();
+    await expect.poll(position).toBeLessThan(start);
+
+    // Tab reaches the cards after the home and documentation links.
+    for (let presses = 0; presses < 3; presses += 1) {
+      await page.keyboard.press('Tab');
+    }
+    await expect(cards).toBeFocused();
+    await expect(track).toHaveCSS('animation-play-state', 'paused');
+
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => cards.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  });
+
+  test('become a plain row, shown once, with less motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    await expect(page.locator('.feature-marquee-track')).toHaveCSS('animation-name', 'none');
+    await expect(page.locator('.feature-marquee article:visible')).toHaveCount(8);
+  });
+});
