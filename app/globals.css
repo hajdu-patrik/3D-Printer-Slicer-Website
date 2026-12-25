@@ -16,7 +16,7 @@ img {
   -webkit-touch-callout: none;
 }
 
-/* The feature cards move by themselves; they can also be swiped, or scrolled with the arrow keys. */
+/* The feature cards move by themselves until they are swiped, or scrolled with the arrow keys. */
 .feature-marquee {
   overflow: auto hidden;
   scrollbar-width: none;

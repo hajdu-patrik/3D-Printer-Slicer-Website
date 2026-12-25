@@ -30,6 +30,10 @@ test('serves the files for search engines and sharing', async ({ request }) => {
   }
 });
 
+test('a new favicon reaches returning visitors, because its URL has no hash', async ({ request }) => {
+  expect((await request.get('/favicon.ico')).headers()['cache-control']).toBe('public, max-age=86400');
+});
+
 test('the image optimizer refuses images the site does not use', async ({ request }) => {
   for (const url of ['/logo.png', '/opengraph-image.png', 'https://example.com/image.png']) {
     const response = await request.get(`/_next/image?url=${encodeURIComponent(url)}&w=640&q=75`);

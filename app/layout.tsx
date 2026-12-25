@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     'SLA slicing',
     'PrusaSlicer API',
     'automated print pricing',
-    'CAD to STL',
+    'CAD slicing',
     '3D model orientation',
     '3D model preparation',
     '3D printing backend',

@@ -35,11 +35,8 @@ test('the second set of feature cards is hidden from assistive technology', () =
   expect(html.match(/<article aria-hidden="true"/g)).toHaveLength(featureCards.length);
 });
 
-test('status pages show their own text and never the error message', () => {
-  const error = new Error('secret internals');
-
+test('status pages show their own text', () => {
   expect(render(<NotFound />)).toContain('This page was not found.');
-  expect(render(<AppError error={error} />)).toContain('Something went wrong.');
-  expect(render(<AppError error={error} />)).not.toContain(error.message);
+  expect(render(<AppError />)).toContain('Something went wrong.');
   expect(render(<GlobalError />)).toContain('Please press retry to restart the main page.');
 });

@@ -37,8 +37,14 @@ export default function PageEntryLoader({ logo }: Readonly<PageEntryLoaderProps>
       phase === 'visible'
         ? setTimeout(() => setPhase('fading'), VISIBLE_MS)
         : setTimeout(() => setPhase('hidden'), FADE_MS);
+    // A key press can move the focus, which must not end up behind the welcome screen.
+    const leave = () => setPhase('hidden');
+    globalThis.addEventListener('keydown', leave);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      globalThis.removeEventListener('keydown', leave);
+    };
   }, [phase]);
 
   if (phase === 'hidden') {

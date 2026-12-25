@@ -21,6 +21,15 @@ test('feature cards have unique titles and a description', () => {
   expect(featureCards.every((card) => card.description.length > 0)).toBe(true);
 });
 
+test('the page and llms.txt name every file format of the API', () => {
+  const card = featureCards.find(({ title }) => title === '3D and CAD File Formats');
+
+  for (const format of ['STL', 'OBJ', '3MF', 'PLY', 'STEP', 'IGS', 'ZIP']) {
+    expect(card?.description).toContain(format);
+    expect(read('public/llms.txt')).toContain(format);
+  }
+});
+
 test('each engine names a pinned version', () => {
   expect(slicingEngines.map((engine) => engine.name)).toEqual(['PrusaSlicer', 'OrcaSlicer']);
 

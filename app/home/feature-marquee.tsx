@@ -1,4 +1,5 @@
 import { featureCards } from './feature-cards';
+import MarqueeScroller from './marquee-scroller';
 import { engineCardClassNames } from './slicing-engines';
 
 /** The second copy lets the row restart without a visible jump, so assistive technology skips it. */
@@ -9,7 +10,7 @@ const copies = [
 
 export default function FeatureMarquee() {
   return (
-    <div
+    <MarqueeScroller
       className="feature-marquee mt-5 rounded-3xl backdrop-blur-xs sm:p-6"
       role="group"
       aria-label="Feature cards"
@@ -33,6 +34,6 @@ export default function FeatureMarquee() {
           )}
         </div>
       </div>
-    </div>
+    </MarqueeScroller>
   );
 }

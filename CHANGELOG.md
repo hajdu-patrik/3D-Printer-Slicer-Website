@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.0.7] - 2026-12-25
+
+### Security
+
+- The OrcaSlicer logo links to `www.orcaslicer.com`, the only official site of the project. The old link led to an unaffiliated site that offers downloads.
+
+### Changed
+
+- The page and `llms.txt` match version 3.6.0 of the API: PLY files are listed, auto orientation is described by what it really optimizes (overhangs and print height), and `llms.txt` says that OrcaSlicer is FDM only, that a ZIP holds one model, and in which unit a file is read.
+
+### Fixed
+
+- The feature cards no longer run out of view after they were swiped or scrolled; they stop moving instead, also when that happens while the page still loads.
+- The welcome screen leaves at the first key press, so the keyboard focus no longer hides behind it.
+- Browsers keep `favicon.ico` for a day instead of a year, so a new icon can reach returning visitors.
+- An error in the page is logged once instead of twice.
+
 ## [1.0.6] - 2026-12-25
 
 ### Security

@@ -1,18 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
 import RestartButton from './components/restart-button';
 import StatusPage from './components/status-page';
 
-type ErrorProps = {
-  error: Error & { digest?: string };
-};
-
-export default function AppError({ error }: Readonly<ErrorProps>) {
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
-
+// The error itself is not shown: its message is meant for developers, and React logs it.
+export default function AppError() {
   return (
     <StatusPage
       badge="Application Error"
