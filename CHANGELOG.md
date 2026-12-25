@@ -16,7 +16,7 @@ All notable changes to this project are documented in this file.
 
 - The feature cards no longer run out of view after they were swiped or scrolled; they stop moving instead, also when that happens while the page still loads.
 - The welcome screen leaves at the first key press, so the keyboard focus no longer hides behind it.
-- A new `favicon.ico` reaches returning visitors after a day instead of a year.
+- Browsers keep `favicon.ico` for a day instead of a year, so a new icon can reach returning visitors.
 - An error in the page is logged once instead of twice.
 
 ## [1.0.6] - 2026-12-25
