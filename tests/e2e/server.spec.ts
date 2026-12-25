@@ -31,9 +31,7 @@ test('serves the files for search engines and sharing', async ({ request }) => {
 });
 
 test('a new favicon reaches returning visitors, because its URL has no hash', async ({ request }) => {
-  const { 'cache-control': cacheControl } = (await request.get('/favicon.ico')).headers();
-
-  expect(cacheControl).not.toContain('immutable');
+  expect((await request.get('/favicon.ico')).headers()['cache-control']).toBe('public, max-age=86400');
 });
 
 test('the image optimizer refuses images the site does not use', async ({ request }) => {

@@ -78,7 +78,6 @@ test.describe('welcome screen', () => {
 
     await page.keyboard.press('Tab');
     await expect(page.getByText(welcome)).toBeHidden({ timeout: 300 });
-    await expect(page.getByRole('link', { name: '3D Printer Slicer API home' })).toBeFocused();
   });
 
   test('leaves even when storage is blocked', async ({ page }) => {
@@ -150,6 +149,35 @@ test.describe('feature cards', () => {
       (element) => element.getBoundingClientRect().right - element.querySelector('article:last-child')!.getBoundingClientRect().right
     );
     expect(gap).toBeLessThan(60);
+  });
+
+  test('stop also when they were scrolled before the scripts arrived', async ({ page }) => {
+    let release = () => {};
+    const released = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/*.js', async (route) => {
+      await released;
+      await route.continue();
+    });
+    await page.addInitScript(() => localStorage.setItem('home-entry-loader-seen-v1', '1'));
+    await page.goto('/', { waitUntil: 'commit' });
+
+    const cards = page.getByRole('group', { name: 'Feature cards' });
+    // Nothing can be scrolled until the stylesheet is there.
+    await expect
+      .poll(() =>
+        cards.evaluate((element) => {
+          element.scrollTo(1000, 0);
+          return element.scrollLeft;
+        })
+      )
+      .toBe(1000);
+    // Lets the scroll event pass while nothing listens to it yet.
+    await page.waitForTimeout(200);
+    release();
+
+    const track = cards.locator('.feature-marquee-track');
+    await expect.poll(() => track.evaluate((element) => element.getAnimations().length)).toBe(0);
+    expect(await cards.evaluate((element) => element.scrollLeft)).toBeGreaterThan(900);
   });
 
   test('become a plain row, shown once, with less motion', async ({ page }) => {

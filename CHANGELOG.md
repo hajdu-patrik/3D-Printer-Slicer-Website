@@ -14,7 +14,7 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
-- The feature cards no longer run out of view after they were swiped or scrolled; they stop moving instead.
+- The feature cards no longer run out of view after they were swiped or scrolled; they stop moving instead, also when that happens while the page still loads.
 - The welcome screen leaves at the first key press, so the keyboard focus no longer hides behind it.
 - A new `favicon.ico` reaches returning visitors after a day instead of a year.
 - An error in the page is logged once instead of twice.
