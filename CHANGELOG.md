@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.0.8] - 2026-12-25
+
+### Changed
+
+- The 404 page no longer opens the home page by itself after three seconds, which left too little time to read it (WCAG 2.2.1). The **Go back now** button stays.
+
 ## [1.0.7] - 2026-12-25
 
 ### Security

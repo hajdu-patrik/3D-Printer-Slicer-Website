@@ -5,7 +5,7 @@ import SiteBrand from './site-brand';
 type StatusPageProps = {
   badge: string;
   title: string;
-  message: ReactNode;
+  message: string;
   action: ReactNode;
 };
 

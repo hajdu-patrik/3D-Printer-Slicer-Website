@@ -1,16 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import type { Page } from '@playwright/test';
 import { expect, openAsReturningVisitor, test } from './fixtures';
-
-/** Opens the 404 page with its one-second timer switched off, so it does not leave by itself. */
-async function openWithoutCountdown(page: Page) {
-  await page.addInitScript(() => {
-    const original = window.setTimeout;
-    window.setTimeout = ((handler: TimerHandler, delay?: number, ...rest: unknown[]) =>
-      delay === 1000 ? 0 : original(handler, delay, ...rest)) as typeof window.setTimeout;
-  });
-  await openAsReturningVisitor(page, '/missing');
-}
 
 test.describe('404 page', () => {
   test('answers with 404 and stays out of search results', async ({ page }) => {
@@ -22,32 +11,31 @@ test.describe('404 page', () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   });
 
-  test('counts down and opens the home page', async ({ page, problems }) => {
+  test('stays until the visitor leaves it', async ({ page, problems }) => {
     await openAsReturningVisitor(page, '/missing');
+    await expect(page.getByRole('heading', { name: 'This page was not found.' })).toBeVisible();
 
-    await expect(page.getByText('in 3 seconds')).toBeVisible();
-    await expect(page.getByText('in 2 seconds')).toBeVisible();
-    await expect(page).toHaveURL('/', { timeout: 8000 });
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Production-ready');
+    // It used to leave after three seconds.
+    await page.waitForTimeout(4500);
+    await expect(page).toHaveURL('/missing');
 
     // The browser itself reports the 404 of the page.
     expect(problems.filter((problem) => !problem.includes('404'))).toEqual([]);
   });
 
-  test('has a button to go back at once', async ({ page }) => {
-    await openWithoutCountdown(page);
+  test('has a button to the home page', async ({ page }) => {
+    await openAsReturningVisitor(page, '/missing');
 
     await page.getByRole('link', { name: 'Go back now' }).click();
     await expect(page).toHaveURL('/');
   });
 
   test('has no accessibility violations and fits the screen', async ({ page }) => {
-    await openWithoutCountdown(page);
+    await openAsReturningVisitor(page, '/missing');
 
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-    await expect(page.getByText('in 3 seconds')).toBeVisible();
   });
 });
 

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import RedirectCountdown from './components/redirect-countdown';
 import StatusPage from './components/status-page';
 import { ButtonLink } from './components/ui/Button';
 
@@ -15,11 +14,7 @@ export default function NotFound() {
     <StatusPage
       badge="Error 404"
       title="This page was not found."
-      message={
-        <>
-          You will be redirected to the original homepage in <RedirectCountdown /> seconds.
-        </>
-      }
+      message="It may have moved, or the address may be mistyped."
       action={
         <ButtonLink variant="primary-gradient" href="/">
           Go back now
