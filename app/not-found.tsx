@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import NotFoundContent from './components/not-found-content';
+import RedirectCountdown from './components/redirect-countdown';
+import StatusPage from './components/status-page';
+import { ButtonLink } from './components/ui/Button';
 
 // Next.js adds `noindex` by itself; the layout's canonical and robots values must not apply here.
 export const metadata: Metadata = {
@@ -9,5 +11,20 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
-  return <NotFoundContent />;
+  return (
+    <StatusPage
+      badge="Error 404"
+      title="This page was not found."
+      message={
+        <>
+          You will be redirected to the original homepage in <RedirectCountdown /> seconds.
+        </>
+      }
+      action={
+        <ButtonLink variant="primary-gradient" href="/">
+          Go back now
+        </ButtonLink>
+      }
+    />
+  );
 }

@@ -1,15 +1,6 @@
-export type FeatureCardTheme = 'prusa' | 'orca';
-
 export type FeatureCard = {
   title: string;
   description: string;
-  theme?: FeatureCardTheme;
-  className?: string;
-};
-
-export const featureCardThemeClasses: Record<FeatureCardTheme, string> = {
-  prusa: 'bg-linear-to-b/srgb from-white to-[#fff4eb]',
-  orca: 'bg-linear-to-b/srgb from-white to-[#ebf8ff]'
 };
 
 export const featureCards: FeatureCard[] = [
@@ -54,11 +45,3 @@ export const featureCards: FeatureCard[] = [
       'Enforces upload limits, ZIP safety checks, build-volume validation, and processing timeouts with clear error codes for reliable client-side handling.'
   }
 ];
-
-export function resolveFeatureCardTheme(index: number, explicitTheme?: FeatureCardTheme): FeatureCardTheme {
-  if (explicitTheme) {
-    return explicitTheme;
-  }
-
-  return index % 2 === 0 ? 'prusa' : 'orca';
-}

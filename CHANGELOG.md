@@ -2,6 +2,29 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.0.6] - 2026-12-25
+
+### Security
+
+- Every response carries a Content Security Policy, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`; other sites can no longer frame the page or load scripts into it.
+- The image optimizer only resizes the images the site uses, and up to 1080px.
+- The `global-error` page no longer shows the internal error message.
+
+### Added
+
+- Unit tests (`npm test`) and Playwright tests (`npm run test:e2e`), and a `npm run typecheck` script.
+
+### Changed
+
+- Visitors download 11% less JavaScript: the image and link code of Next.js no longer reaches the browser.
+- The logo source is 0.2 MB instead of 2.3 MB, and the header uses a small file made for its size.
+- The home page is split into components, and the 404, `error` and `global-error` pages share one layout.
+- `next-env.d.ts` is no longer tracked, because Next.js generates it.
+
+### Fixed
+
+- The welcome screen no longer stays on the page forever in development.
+
 ## [1.0.5] - 2026-12-23
 
 ### Fixed

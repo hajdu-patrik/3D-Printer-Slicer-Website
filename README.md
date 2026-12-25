@@ -37,6 +37,17 @@ Any push to the `main` branch automatically triggers a new build and deployment.
 
 ---
 
+## 🧪 Development
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Development server on http://localhost:3002 |
+| `npm run typecheck` | Type check |
+| `npm test` | Unit tests |
+| `npm run test:e2e` | Builds the site and tests it in Chromium (once before: `npx playwright install chromium`) |
+
+---
+
 ## 📚 Documentation
 
 The website header links directly to the API documentation repository:
